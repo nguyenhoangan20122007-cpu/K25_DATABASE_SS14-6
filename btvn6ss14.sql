@@ -1,4 +1,4 @@
--- Xóa thủ tục cũ trước khi khởi tạo lại
+-- Xóa 
 DROP PROCEDURE IF EXISTS ProcessEquipmentPurchase;
 DELIMITER //
 
@@ -15,8 +15,7 @@ BEGIN
     DECLARE v_wallet_balance DECIMAL(18,2);
     DECLARE v_wallet_status VARCHAR(20);
     DECLARE v_total_cost DECIMAL(18,2);
-
-    -- Khởi tạo cơ chế bắt lỗi hệ thống (Exception Handler)
+    -- khởi tạo
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         ROLLBACK;
@@ -25,7 +24,7 @@ BEGIN
 
     START TRANSACTION;
 
-        -- 1. Đọc dữ liệu Sản phẩm & Khóa dòng (FOR UPDATE)
+        -- 1. Đọc dữ liệu Sản phẩm & Khóa dòng
         SELECT stock_quantity, unit_price 
         INTO v_current_stock, v_unit_price
         FROM Products 
@@ -37,7 +36,7 @@ BEGIN
             SET p_status_message = 'Thất bại: Kho không đủ sản phẩm';
             ROLLBACK;
         ELSE
-            -- 3. Đọc dữ liệu Ví & Khóa dòng (FOR UPDATE)
+            -- 3. Đọc dữ liệu Ví & Khóa dòng
             SELECT balance, status 
             INTO v_wallet_balance, v_wallet_status
             FROM Wallets 
